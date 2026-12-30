@@ -32,7 +32,7 @@ export async function renderStudio(root,path,navigate) {
         const matches=drafts.filter(r=>{
           return (!query||r.text.toLowerCase().includes(query))&&(!owner.value||r.owner===owner.value)&&(!source.value||r.source===source.value);
         });
-        view.querySelector('tbody').innerHTML=matches.map(r=>`<tr><td><a href="${e(r.href)}">${e(r.name)}</a>${r.detail?`<small>${e(r.detail)}</small>`:''}</td><td>${e(r.owner||'Not specified')}</td><td>${e(r.source)}</td><td>${e(r.status)}</td></tr>`).join('')||'<tr><td colspan="4">No matching items.</td></tr>';
+        view.querySelector('tbody').innerHTML=matches.map(r=>`<tr><td><a href="${e(r.href)}">${e(r.name)}</a>${r.detail?`<small>${e(r.detail)}</small>`:''}</td><td>${e(r.owner||'Not specified')}</td><td>${e(r.source)}</td><td><span class="badge">${e(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="4">No matching items.</td></tr>';
         view.querySelector('[data-filter-count]').textContent=`${matches.length} of ${drafts.length} items`;
       };
       search.addEventListener('input',filter);owner.addEventListener('change',filter);source.addEventListener('change',filter);filter();return;

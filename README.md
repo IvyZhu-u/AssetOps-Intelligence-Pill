@@ -47,7 +47,9 @@ npm run dev
 
 ## 2. 当前界面与操作流程
 
-顶层导航按顺序为 **Pill Studio、Pill Library、Case Workspace**，另有 Settings。默认打开 Studio。
+未登录时，首页提供 **Try sample case** 只读示例，展示虚构报障和规则引用，不调用模型或读取工作区数据。选择 **Sign in** 登录后默认进入 Cases。通过旧链接登录时保留原目标。
+
+顶层导航按顺序为 **Cases、Pill Library、Pill Studio**。Settings 为次级入口，手机上通过 Menu 展开。
 
 | 入口 | 路径 | 当前功能 |
 |---|---|---|
@@ -57,14 +59,15 @@ npm run dev
 | 改进方案 | `/studio/improvements/:caseId/:batchId` | 查看多个 Pill 的改动前后对照、修改正文、接受或排除改动、发布或关闭 |
 | Pill Library | `/library` | 搜索已发布知识，查看生效版本、发布时间及历史版本 |
 | Pill 详情与比较 | `/library/:id`、`/library/:id/compare` | 内容、贡献与发布身份、版本比较及管理员版本操作 |
-| Case Workspace | `/cases`、`/cases/new`、`/cases/:id` | Case 列表、统一事件对话、附件引用、人工决策、专家经验及摘要 |
+| Cases | `/cases`、`/cases/new`、`/cases/:id` | Case 列表、统一事件对话、附件引用、人工决策、专家经验及摘要 |
 | Settings | `/settings` | 账号、退出、修改密码；管理员账号管理 |
 
 当前 Studio 使用内容预览和编辑界面，**不再展示旧版“准备—评测—发布”三阶段标签页**。Case 使用统一对话，底部有 Expert experience confirmation 和 Summary 两个折叠面板；审核决策表单显示在对应的对话消息旁。
 
 兼容路径说明：
 
-- `/`、`/dashboard`、`/overview`、`/learning`、`/governance` 和 `/studio/improvements` 归一到 `/studio`。
+- 登录后 `/` 进入 `/cases`。
+- `/dashboard`、`/overview`、`/learning`、`/governance` 和 `/studio/improvements` 归一到 `/studio`。
 - `/overview/analytics` 归一到 `/studio/analytics`，当前仍显示 Studio 列表，不是独立统计页面。
 - `/studio/new/upload`、`/studio/new/expert` 归一到统一创建入口。
 - 旧 `/incidents`、`/triage/:id`、`/review/:id` 链接映射到 Case 路径；当前页面由统一对话承载，不应把旧链接视为仍有独立 Triage、审核或任务界面的证明。

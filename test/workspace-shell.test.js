@@ -70,3 +70,15 @@ test('Create Pill is a primary home action for experts, not a navigation tab',t=
  for(const path of ['/studio/new','/studio/p1','/cases','/settings']){syncWorkspaceHeader(root,path,{roles:['expert']});assert.equal(button.hidden,true);}
  syncWorkspaceHeader(root,'/studio',{roles:['viewer']});assert.equal(button.hidden,true);
 });
+
+test('New case follows write permissions on both list and detail pages', t => {
+  const dom = new JSDOM(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'));
+  t.after(() => dom.window.close());
+  const doc = dom.window.document;
+  for (const path of ['/cases', '/cases/INC-1']) {
+    for (const role of ['viewer', 'expert', 'reviewer', 'operator', 'admin']) {
+      syncWorkspaceHeader(doc.querySelector('#page'), path, { roles: [role] });
+      assert.equal(doc.querySelector('[data-new-case]').hidden, !['operator', 'admin'].includes(role));
+    }
+  }
+});

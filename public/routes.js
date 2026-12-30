@@ -1,6 +1,7 @@
 export function canonicalPath(path) {
   const clean = path.length > 1 ? path.replace(/\/$/, '') : path;
-  if (['/', '/dashboard', '/overview'].includes(clean)) return '/studio';
+  if (clean === '/') return '/cases';
+  if (['/dashboard', '/overview'].includes(clean)) return '/studio';
   if (clean === '/overview/analytics') return '/studio/analytics';
   if (clean === '/governance') return '/studio';
   if (clean === '/studio/improvements') return '/studio';
