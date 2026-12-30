@@ -39,14 +39,14 @@ test('tabs replace duplicate navigation without removing edits, record links or 
   assert.ok(root.querySelector('.back-link')); assert.ok(root.querySelector('button')); assert.ok(root.querySelector('td a'));
   assert.equal(root.querySelector('.actions a'), null);
 });
-test('sidebar contains only main workspaces; subpages use content tabs', t => {
+test('navigation lists Cases first and keeps Settings last; subpages use content tabs', t => {
   const dom = new JSDOM(`<aside>${navigationMarkup(modules, '/studio/PILL-1')}</aside><main>${pageTabsMarkup('/studio/PILL-1', '?view=evaluation')}</main>`);
   t.after(() => dom.window.close());
   const root = dom.window.document;
   assert.equal(root.querySelectorAll('.subnav').length, 0);
   assert.equal(root.querySelectorAll('aside a').length, 4);
   assert.equal(root.querySelector('aside a[href="/overview"]'), null);
-  assert.equal(root.querySelector('aside a').getAttribute('href'), '/studio');
+  assert.deepEqual([...root.querySelectorAll('aside a')].map(a => a.getAttribute('href')), ['/cases', '/library', '/studio', '/settings']);
   assert.equal(root.querySelector('aside [aria-current=page]').getAttribute('href'), '/studio');
   assert.equal(root.querySelector('main [aria-current=page]'), null);
   assert.equal(root.querySelectorAll('main a').length, 0);

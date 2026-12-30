@@ -1,4 +1,4 @@
-const titles = { overview: 'Operations Overview', cases: 'Case Workspace', studio: 'Pill Studio', library: 'Pill Library', settings: 'Settings' };
+const titles = { overview: 'Operations Overview', cases: 'Cases', studio: 'Pill Studio', library: 'Pill Library', settings: 'Settings' };
 const roles = { admin: 'Administrator', operator: 'Operator', expert: 'Expert', reviewer: 'Reviewer', viewer: 'Viewer' };
 
 export function syncWorkspaceHeader(root, path, user) {
@@ -6,7 +6,7 @@ export function syncWorkspaceHeader(root, path, user) {
   const title = doc.querySelector('#page-title');
   if (!title) return;
   const newCase = doc.querySelector('[data-new-case]');
-  if (newCase) newCase.hidden = !user || !(path === '/cases' || path.startsWith('/cases/')) || path === '/cases/new';
+  if (newCase) newCase.hidden = !user?.roles?.some(role => ['admin', 'operator'].includes(role)) || !(path === '/cases' || path.startsWith('/cases/')) || path === '/cases/new';
   const newPill = doc.querySelector('[data-new-pill]');
   if (newPill) newPill.hidden = path !== '/studio' || !user?.roles?.some(role => ['admin', 'expert'].includes(role));
   const heading = root.querySelector('.workspace-heading');
@@ -18,7 +18,7 @@ export function syncWorkspaceHeader(root, path, user) {
     if(versionNote.textContent!==versionText)versionNote.textContent=versionText;
   }else versionNote?.remove();
 
-  const text = source?.textContent || (['/overview/analytics', '/studio/analytics'].includes(path) ? 'Operational analytics' : titles[path.split('/')[1]]) || 'Workspace';
+  const text = path === '/cases/new' ? 'New case' : source?.textContent || (['/overview/analytics', '/studio/analytics'].includes(path) ? 'Operational analytics' : titles[path.split('/')[1]]) || 'Workspace';
   if (title.textContent !== text) title.textContent = text;
   if (source) {
     source.hidden = true;

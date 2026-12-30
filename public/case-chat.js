@@ -1,15 +1,21 @@
 import { api, escapeHtml as e } from './incidents.js';
+import { sampleButton } from './welcome.js';
 import { renderConversation } from './conversation.js';
 import { caseDate, mountCaseRecords } from './case-records.js';
 
 export async function renderCaseConversations(root) {
   const { incidents } = await api('/api/incidents');
   if (!root.isConnected) return;
-  root.innerHTML = '<section class="incident-workspace case-conversations"><label>Search conversations<input type="search" data-search placeholder="Case, asset or date"></label><div class="case-list-heading" aria-hidden="true"><span>Case</span><span>Asset</span><span>Date</span></div><ul class="case-conversation-list"></ul></section>';
+  root.innerHTML = `<aside class="sample-banner"><div>
+    <span class="kicker">Sample case · AHU-03</span>
+    <h3>Why is the meeting room too warm?</h3>
+    <p>Use a Pill to check the expert rules and actions for this equipment.</p>
+    ${sampleButton}</div></aside>
+    <section class="incident-workspace case-conversations"><h3>Case history</h3><label>Search conversations<input type="search" data-search placeholder="Case, asset or date"></label><div class="case-list-heading" aria-hidden="true"><span>Case</span><span>Asset</span><span>Date</span></div><ul class="case-conversation-list"></ul></section>`;
   const paint = () => {
     const query = root.querySelector('[data-search]').value.trim().toLowerCase();
     const rows = [...incidents].sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).filter(i => [i.title, i.asset, i.createdAt, caseDate(i.createdAt)].join(' ').toLowerCase().includes(query));
-    root.querySelector('ul').innerHTML = rows.map(i => `<li><a href="/cases/${e(i.id)}"><strong>${e(i.title || 'Untitled case')}</strong><span aria-label="Asset">${e(i.asset || 'Not specified')}</span><time aria-label="Date" datetime="${e(i.createdAt || '')}" title="Case created">${e(caseDate(i.createdAt))}</time></a></li>`).join('') || '<li class="empty-state">No conversations found.</li>';
+    root.querySelector('ul').innerHTML = rows.map(i => `<li><a href="/cases/${e(i.id)}"><strong>${e(i.title || 'Untitled case')}</strong><span aria-label="Asset">${e(i.asset || 'Not specified')}</span><time aria-label="Date" datetime="${e(i.createdAt || '')}" title="Case created">${e(caseDate(i.createdAt))}</time></a></li>`).join('') || `<li class="empty-state">${query ? 'No matching cases.' : 'No cases yet. Your reported incidents will appear here.'}</li>`;
   };
   root.querySelector('input').oninput = paint; paint();
 }

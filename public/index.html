@@ -3,39 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AssetOps Intelligence Pill</title>
+    <title>AssetOps · Facility operations</title>
+    <link rel="icon" href="/icons/assetops.svg" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/workspace.css" />
   </head>
   <body>
     <div id="app">
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="brand-mark">A</div>
-          <div>
+      <header class="masthead">
+        <div class="masthead-inner">
+          <a class="brand" href="/" aria-label="AssetOps home">
+            <img src="/icons/assetops.svg" alt="" width="36" height="36">
             <strong>AssetOps</strong>
-            <span>Intelligence Pill</span>
+          </a>
+          <button id="menu-toggle" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+          <nav id="nav" class="nav" aria-label="Main navigation"></nav>
+          <div class="context" hidden>
+            <strong data-account-username></strong>
+            <span data-account-role></span>
           </div>
+          <button data-login hidden>Sign in <span aria-hidden="true">↗</span></button>
         </div>
-        <nav id="nav" class="nav" aria-label="Main navigation"></nav>
-      </aside>
+      </header>
 
       <main class="shell">
-        <header class="topbar">
+        <header class="topbar" hidden>
           <div class="page-title-group">
-            <h1 id="page-title">Sign in</h1>
+            <h1 id="page-title"></h1>
             <a class="button primary" href="/cases/new" data-new-case hidden><span aria-hidden="true">+</span> New case</a>
             <a class="button primary" href="/studio/new" data-new-pill hidden><span aria-hidden="true">+</span> Create Pill</a>
           </div>
-          <div class="context" hidden>
-            <span data-account-role></span>
-            <strong data-account-username></strong>
-          </div>
         </header>
-
         <div id="page" aria-live="polite"></div>
       </main>
     </div>
 
+    <dialog id="sample" aria-labelledby="sample-title">
+      <form method="dialog"><button aria-label="Close sample case" class="close-dialog">×</button></form>
+      <span class="kicker">Sample case · AHU-03</span>
+      <h2 id="sample-title">Meeting room too warm</h2>
+      <p>The room is 27°C and the setpoint is 22°C. Is the air handler faulty?</p>
+      <div class="sample-answer">
+        <strong>Example response</strong>
+        <p>Room temperature alone can’t identify a faulty component. What was the supply air temperature at the same time?</p>
+        <details>
+          <summary>View Pill · AHU Cooling Performance</summary>
+          <p>HVAC-01 · Compare reported room and supply-air readings with the stated setpoint and timestamps.</p>
+        </details>
+      </div>
+      <small>Read-only example with fictional data. No live AI or equipment connection.</small>
+    </dialog>
     <script type="module" src="/app.js"></script>
   </body>
 </html>

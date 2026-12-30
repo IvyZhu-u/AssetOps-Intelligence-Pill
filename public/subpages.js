@@ -23,11 +23,12 @@ export function workspaceLinks(path, admin = false) {
 
 export function navigationMarkup(modules, path) {
   const active = path.split('/')[1];
-  const icons = { overview: 'chart-no-axes-combined', cases: 'clipboard-list', studio: 'flask-conical', library: 'library', settings: 'settings' };
-  const visible = modules.filter(module => module.id !== 'overview');
-  visible.sort((a, b) => ['studio', 'library', 'cases'].indexOf(a.id) - ['studio', 'library', 'cases'].indexOf(b.id));
+  const icons = { cases: 'clipboard-list', library: 'library', studio: 'flask-conical', settings: 'settings' };
+  const visible = ['cases', 'library', 'studio']
+    .map(id => modules.find(module => module.id === id))
+    .filter(Boolean);
   return [...visible, { id: 'settings', title: 'Settings' }].map(module =>
-    `<a href="/${e(module.id)}" class="nav-item${module.id === active ? ' active' : ''}"${module.id === active ? ' aria-current="page"' : ''}><img class="nav-icon" src="/icons/${icons[module.id] || 'library'}.svg" width="24" height="24" alt="" aria-hidden="true"><span class="nav-label">${e(module.title)}</span></a>`
+    `<a href="/${e(module.id)}" class="nav-item${module.id === active ? ' active' : ''}"${module.id === active ? ' aria-current="page"' : ''}><img class="nav-icon" src="/icons/${icons[module.id] || 'library'}.svg" width="24" height="24" alt="" aria-hidden="true"><span class="nav-label">${module.id === 'cases' ? 'Cases' : e(module.title)}</span></a>`
   ).join('');
 }
 

@@ -32,7 +32,15 @@ test('retired Settings deep links show the fixed profile and browser back restor
   assert.equal(document.querySelector('#user-editor, #page [data-page-tabs]'), null);
   assert.match(document.querySelector('#page').textContent, /Personal information/);
   assert.equal(calls.filter(path => path.startsWith('/api/admin')).length, 0);
+  const menu = document.querySelector('#menu-toggle');
+  menu.click();
+  assert.equal(menu.getAttribute('aria-expanded'), 'true');
+  document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
+  assert.equal(menu.getAttribute('aria-expanded'), 'false');
+  assert.equal(document.activeElement, menu);
+  menu.click();
   document.querySelector('#nav a[href="/studio"]').click();
+  assert.equal(menu.getAttribute('aria-expanded'), 'false');
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.equal(document.querySelector('#nav .subnav'), null);
   assert.equal(document.querySelector('#nav [aria-current=page]').getAttribute('href'), '/studio');
@@ -46,4 +54,32 @@ test('retired Settings deep links show the fixed profile and browser back restor
   assert.equal(document.querySelector('#page-title').textContent, 'Settings');
   assert.match(document.querySelector('#page').textContent, /Personal information/);
   assert.equal(document.querySelector('#page form, #page [data-page-tabs]'), null);
+});
+
+test('public sample and login open independently without reading any workspace data', async t => {
+  const dom = new JSDOM(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'), { url: 'http://localhost/' });
+  const previous = { window: globalThis.window, document: globalThis.document, fetch: globalThis.fetch };
+  const calls = [];
+  Object.assign(globalThis, { window: dom.window, document: dom.window.document, fetch: async path => {
+    calls.push(path);
+    return Response.json({ user: null, csrf: null });
+  } });
+  t.after(() => { dom.window.close(); Object.assign(globalThis, previous); });
+  // jsdom lacks the native modal implementation.
+  const dialog = window.HTMLDialogElement.prototype;
+  dialog.showModal ??= function () { this.open = true; };
+  dialog.close ??= function () { this.open = false; };
+  await import('../public/app.js?public');
+  assert.equal(document.querySelector('#login').open, false);
+  assert.match(document.querySelector('.welcome').textContent, /Pill is a knowledge pack/);
+  document.querySelector('[data-sample]').click();
+  const sample = document.querySelector('#sample');
+  assert.equal(sample.open, true);
+  assert.match(sample.textContent, /HVAC-01/);
+  sample.close();
+  document.querySelector('[data-login]').click();
+  assert.equal(document.querySelector('#login').open, true);
+  document.querySelector('#login .close-dialog').click();
+  assert.equal(document.querySelector('#login').open, false);
+  assert.deepEqual(calls, ['/api/auth/session']);
 });

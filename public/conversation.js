@@ -135,7 +135,7 @@ export function renderConversation(view, initial, navigate, { compact = false, o
       run(async () => {
         if (!incident.id) {
           incident = (await api('/api/incidents', { method: 'POST', body: JSON.stringify({ description: content }) })).incident;
-          if (view.isConnected) window.history.replaceState({}, '', `/incidents/${incident.id}/edit`);
+          if (view.isConnected) window.history.replaceState({}, '', `/cases/${incident.id}/edit`);
         }
         try {
           incident = (await api(`/api/incidents/${incident.id}/messages`, { method: 'POST', body: JSON.stringify({ content, requestId, documentIds: selectedDocuments }) })).incident;

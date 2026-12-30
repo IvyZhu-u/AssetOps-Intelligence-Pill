@@ -49,7 +49,7 @@ export function renderLibrary(root, pills) {
     root.querySelector('.result-count').textContent = `${matches.length} of ${groups.length} Pills`;
     root.querySelector('ul').innerHTML = matches.map(versions => {
       const latest=versions.at(-1),active=versions.find(p=>p.active && !p.disabled);
-      return `<li><a href="/library/${e(latest.id)}"><strong>${e(latest.name)}</strong><span aria-label="Active version">${active ? `v${e(active.version)}` : 'Not active'}</span><time aria-label="Updated" datetime="${e(latest.publishedAt || '')}" title="Latest publication">${e(publicationDate(latest.publishedAt))}</time></a></li>`;
+      return `<li><a href="/library/${e(latest.id)}"><strong>${e(latest.name)}</strong><span class="badge" aria-label="Active version">${active ? `v${e(active.version)}` : 'Not active'}</span><time aria-label="Updated" datetime="${e(latest.publishedAt || '')}" title="Latest publication">${e(publicationDate(latest.publishedAt))}</time></a></li>`;
     }).join('') || '<li class="empty-state">No approved Pills match this view. Drafts are in Pill Studio.</li>';
   };
   input.addEventListener('input', update); update();
@@ -67,7 +67,7 @@ export function knowledgePackage(release) {
 }
 
 export function historyMarkup(data) {
-  return `<section class="triage-section library-version-list" data-page-panel="versions"><h3>Versions</h3><div class="table-scroll"><table class="incident-table"><thead><tr><th>Version</th><th>Status</th><th>Released</th><th>Approved by</th></tr></thead><tbody>${[...data.releases].reverse().map(v => `<tr><td><a href="/library/${e(data.id)}/versions/${e(v.pill.version)}?view=versions">${e(versionLabel(v.pill.version))}</a></td><td>${versionState(v)}</td><td><time datetime="${e(v.publishedAt || '')}">${e(publicationDate(v.publishedAt))}</time></td><td>${e(v.reviewer || 'Not specified')}</td></tr>`).join('')}</tbody></table></div>${data.releases.length > 1 ? `<p><a href="/library/${e(data.id)}/compare?view=versions">Compare versions</a></p>` : ''}</section>`;
+  return `<section class="triage-section library-version-list" data-page-panel="versions"><h3>Versions</h3><div class="table-scroll"><table class="incident-table"><thead><tr><th>Version</th><th>Status</th><th>Released</th><th>Approved by</th></tr></thead><tbody>${[...data.releases].reverse().map(v => `<tr><td><a href="/library/${e(data.id)}/versions/${e(v.pill.version)}?view=versions">${e(versionLabel(v.pill.version))}</a></td><td><span class="badge">${versionState(v)}</span></td><td><time datetime="${e(v.publishedAt || '')}">${e(publicationDate(v.publishedAt))}</time></td><td>${e(v.reviewer || 'Not specified')}</td></tr>`).join('')}</tbody></table></div>${data.releases.length > 1 ? `<p><a href="/library/${e(data.id)}/compare?view=versions">Compare versions</a></p>` : ''}</section>`;
 }
 
 export function releaseMetadataMarkup(release) {
