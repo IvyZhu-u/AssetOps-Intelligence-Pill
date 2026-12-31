@@ -249,6 +249,8 @@ OCR 默认关闭。启用时设置 `OCR_ENABLED=true`，安装 Tesseract 和 Pop
 
 ## 7. 测试与本轮验证
 
+[CI 工作流](.github/workflows/ci.yml) 在分支推送、PR 创建或更新时运行。GitHub Actions 在 Ubuntu 上使用 Node.js 24，依次执行 `npm ci` 和 `npm test`。在 PR 的 **Checks** 或仓库的 [Actions](https://github.com/IvyZhu-u/AssetOps-Intelligence-Pill/actions/workflows/ci.yml) 中查看结果。测试使用模拟模型，无需配置模型密钥，不执行部署。
+
 安装完整依赖后运行：
 
 ```powershell
