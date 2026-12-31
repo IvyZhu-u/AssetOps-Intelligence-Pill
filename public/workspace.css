@@ -73,6 +73,20 @@ dialog::backdrop { background: #0a234e69; backdrop-filter: blur(4px); }
 dialog h2 { margin: 20px 0 12px; letter-spacing: -.03em; }
 dialog p { line-height: 1.6; color: var(--muted); }
 .close-dialog { position: absolute; right: 12px; top: 12px; font-size: 22px; border: 0; padding: 0; width: 40px; color: var(--muted); }
+#sample { width: min(620px, 94vw); max-height: 90dvh; overscroll-behavior: contain; }
+#sample p { font-size: 15px; }
+#sample summary { cursor: pointer; }
+#sample [data-evidence] p { font-size: 14px; }
+.sample-expert { padding-left: 16px; border-left: 3px solid #35a79c; }
+.sample-expert strong { font-size: 14px; color: #075f59; }
+.sample-expert p { margin-top: 7px; }
+.sample-change { margin: 20px 0 14px; border-block: 1px solid var(--line); font-size: 14px; }
+.sample-change summary { padding: 14px 0; line-height: 2; }
+.sample-change .badge { margin-left: 6px; background: #fff3db; color: #885316; }
+.sample-change p { margin: 5px 0 16px; }
+.sample-done { display: none; margin-top: 12px; }
+#sample:has(details[open]) .sample-done { display: flex; justify-content: end; }
+.sample-change [data-after] { background: #edfaf6; color: #184a42; padding: 12px; border-radius: 8px; }
 .sample-answer { background: var(--tint); padding: 20px; border-radius: 12px; margin: 20px 0; }
 .sample-answer p { margin: 8px 0 14px; }
 .sample-answer summary { font-size: 14px; color: #214caa; cursor: pointer; }
