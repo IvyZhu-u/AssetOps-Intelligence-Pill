@@ -49,6 +49,8 @@ npm run dev
 
 未登录时，首页提供 **Try sample case** 只读示例，展示虚构报障和规则引用，不调用模型或读取工作区数据。选择 **Sign in** 登录后默认进入 Cases。通过旧链接登录时保留原目标。
 
+示例 **DEMO-001** 中，AHU-03 服务的会议室偏热，现场没有同期风量读数。展开 **View Pill** 可核对两条规则，展开 **Proposed rule change** 可对照专家反馈和待审修改。示例使用[独立快照](public/demo/ahu-case.js)，每次打开都会重新加载。演示中的发布状态仅供展示，不会改变正式知识库或默认草稿，也不代表经过验证的工程规程。
+
 顶层导航按顺序为 **Cases、Pill Library、Pill Studio**。Settings 为次级入口，手机上通过 Menu 展开。
 
 | 入口 | 路径 | 当前功能 |

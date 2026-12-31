@@ -40,18 +40,34 @@
 
     <dialog id="sample" aria-labelledby="sample-title">
       <form method="dialog"><button aria-label="Close sample case" class="close-dialog">×</button></form>
-      <span class="kicker">Sample case · AHU-03</span>
-      <h2 id="sample-title">Meeting room too warm</h2>
-      <p>The room is 27°C and the setpoint is 22°C. Is the air handler faulty?</p>
-      <div class="sample-answer">
+      <span class="kicker"></span>
+      <h2 id="sample-title"></h2>
+      <p data-report></p>
+      <section class="sample-answer">
         <strong>Example response</strong>
-        <p>Room temperature alone can’t identify a faulty component. What was the supply air temperature at the same time?</p>
+        <p data-answer></p>
         <details>
-          <summary>View Pill · AHU Cooling Performance</summary>
-          <p>HVAC-01 · Compare reported room and supply-air readings with the stated setpoint and timestamps.</p>
+          <summary>View Pill · <span data-source></span></summary>
+          <div data-evidence></div>
         </details>
-      </div>
-      <small>Read-only example with fictional data. No live AI or equipment connection.</small>
+      </section>
+      <section class="sample-expert">
+        <strong data-expert></strong>
+        <p data-feedback></p>
+      </section>
+      <details class="sample-change">
+        <summary>
+          <strong>Proposed rule change</strong>
+          <span class="badge">Pending review</span>
+        </summary>
+        <p data-proposal></p>
+        <strong>Current rule</strong>
+        <p data-before></p>
+        <strong data-edit-label></strong>
+        <p data-after></p>
+      </details>
+      <small data-disclaimer></small>
+      <form method="dialog" class="sample-done"><button>Close case</button></form>
     </dialog>
     <script type="module" src="/app.js"></script>
   </body>

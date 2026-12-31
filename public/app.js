@@ -1,3 +1,4 @@
+import { openSample } from './demo/sample-dialog.js';
 import { jumpToSection } from './navigation.js';
 import { renderLibraryPage } from './library.js';
 import { escapeHtml as e, api } from './incidents.js';
@@ -72,8 +73,7 @@ document.addEventListener('click', event => {
   if (menu.contains(event.target)) return;
   setMenu(false);
   if (event.target.closest('[data-sample]')) {
-    sample.querySelector('details').open = false;
-    sample.showModal();
+    openSample(sample);
     return;
   }
   if (!currentUser() || jumpToSection(event, document)) return;
